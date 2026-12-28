@@ -1,5 +1,13 @@
 #!/bin/bash
 set -eu
+# kx-proposed carries PGDG builds of GDAL, PROJ and GEOS that are newer than ours
+# but come without matching -dev packages. Build against the kx and Debian ones.
+cat > /etc/apt/preferences.d/kx-proposed-last <<'PREF'
+Package: *
+Pin: release l=kx-proposed trixie
+Pin-Priority: 100
+PREF
+
 apt-get update -q
 apt-get install -q -y --no-install-recommends \
     libmapnik4.0 \

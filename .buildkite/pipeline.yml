@@ -8,8 +8,8 @@ steps:
           image: "276514628126.dkr.ecr.ap-southeast-2.amazonaws.com/kx-base-py314-build:master.latest"
           propagate-environment: true
           mount-buildkite-agent: true
-    agents:
-      queue: "default_{{ matrix.arch }}"
+    env:
+      DOCKER_DEFAULT_PLATFORM: "linux/{{ matrix.arch }}"
     matrix:
       setup:
         arch:

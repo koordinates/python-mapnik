@@ -9,7 +9,24 @@ Pin-Priority: 100
 PREF
 
 apt-get update -q
+
+# The -dev packages need libglib2.0-dev-bin, which needs Debian's python3. That
+# conflicts with the image's Python 3.14, so apt would remove 3.14. The package
+# only holds glib's developer tools, so an empty one stands in for it.
+STUB=$(mktemp -d)
+mkdir "${STUB}/DEBIAN"
+cat > "${STUB}/DEBIAN/control" <<CONTROL
+Package: libglib2.0-dev-bin
+Version: $(apt-cache policy libglib2.0-dev-bin | awk '/Candidate:/ {print $2}')
+Architecture: $(dpkg --print-architecture)
+Multi-Arch: allowed
+Maintainer: Koordinates CI <noreply@koordinates.com>
+Description: empty stand-in for glib's developer tools
+CONTROL
+dpkg-deb --build "${STUB}" /tmp/libglib2.0-dev-bin.deb
+
 apt-get install -q -y --no-install-recommends \
+    /tmp/libglib2.0-dev-bin.deb \
     libmapnik4.0 \
     libmapnik-dev \
     libcairo2-dev

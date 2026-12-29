@@ -19,6 +19,7 @@ steps:
   - wait
 
   - label: ":python: Publish to devpi"
+    branches: "kx-*"
     command:
       - "devpi-upload dist/*"
     plugins:

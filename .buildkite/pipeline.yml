@@ -8,8 +8,10 @@ steps:
           image: "276514628126.dkr.ecr.ap-southeast-2.amazonaws.com/kx-base-py314-build:master.latest"
           propagate-environment: true
           mount-buildkite-agent: true
-    agents:
-      queue: "default_{{ matrix.arch }}"
+    env:
+      # arm64 is cross-compiled in an amd64 container.
+      DOCKER_DEFAULT_PLATFORM: linux/amd64
+      TARGET_ARCH: "{{ matrix.arch }}"
     matrix:
       setup:
         arch:
@@ -19,6 +21,7 @@ steps:
   - wait
 
   - label: ":python: Publish to devpi"
+    branches: "kx-*"
     command:
       - "devpi-upload dist/*"
     plugins:

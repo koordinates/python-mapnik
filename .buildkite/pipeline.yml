@@ -9,7 +9,9 @@ steps:
           propagate-environment: true
           mount-buildkite-agent: true
     env:
-      DOCKER_DEFAULT_PLATFORM: "linux/{{ matrix.arch }}"
+      # arm64 is cross-compiled in an amd64 container.
+      DOCKER_DEFAULT_PLATFORM: linux/amd64
+      TARGET_ARCH: "{{ matrix.arch }}"
     matrix:
       setup:
         arch:

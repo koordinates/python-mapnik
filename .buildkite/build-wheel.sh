@@ -60,12 +60,12 @@ if [ "${TARGET_ARCH-}" = arm64 ]; then
     PACKAGES+=(
         /tmp/libexprtk-dev-cross-stub.deb
         crossbuild-essential-arm64
-        libmapnik4.0:arm64
+        libmapnik4.4:arm64
         libmapnik-dev:arm64
         libcairo2-dev:arm64
     )
 else
-    PACKAGES+=(libmapnik4.0 libmapnik-dev)
+    PACKAGES+=(libmapnik4.4 libmapnik-dev)
 fi
 
 apt-get install -q -y --no-install-recommends "${PACKAGES[@]}"
@@ -94,7 +94,7 @@ if [ "${TARGET_ARCH-}" = arm64 ]; then
     )
 fi
 
-pip install --index-url https://pypi.org/simple/ build pycairo 'setuptools>=80.9.0' 'pybind11>=3.0.2'
+pip install --index-url https://pypi.org/simple/ build pycairo 'setuptools>=84.2.1' 'pybind11>=3.1.0'
 
 export PYCAIRO=true
 export SYSTEM_FONTS=/usr/share/fonts

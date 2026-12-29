@@ -22,15 +22,14 @@ steps:
 
   - label: ":python: Publish to devpi"
     branches: "kx-*"
-    command:
-      - "devpi-upload dist/*"
+    command: "devpi-upload dist/*"
     plugins:
-      - artifacts#v1.2.0:
+      - artifacts#v1.9.4:
           download: "dist/*"
-      - docker#v1.4.0:
+      - docker#v5.13.0:
           image: "${ECR}/ci-tools:master.latest"
+          workdir: /src
           environment:
-            - DEVPI_USERNAME
-            - DEVPI_PASSWORD
+            - DEVPI_BUILDKITE_NETRC
     retry:
       automatic: true
